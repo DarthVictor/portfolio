@@ -4,6 +4,7 @@ This document is the factual source of truth for the preview-only case studies i
 
 ## Shared rules
 
+- `CV.md` was replaced on 2026-12-16. `CV.md:<line>` and `src/data/homepage.ts:<line>` references below point to the versions at commit `c7a6c76`. Where the current `CV.md` differs, it takes precedence: the Tolstoy role ended in October 2026, the Luxoft title is Lead Frontend Developer, the Yandex title is Frontend Developer, and the Tenengroup abandonment reduction is 19%.
 - Employer, role, period, technology, responsibility, and outcome claims must cite `CV.md` or an explicit confirmation from Victor.
 - Adjacent CV bullets are related employment evidence, not proof that they belong to the same project story.
 - Numeric results may be repeated exactly, but their measurement method must remain a question until confirmed.
