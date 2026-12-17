@@ -8,7 +8,7 @@ evidence:
     problem: "A live product needed to move from an internal frontend framework to React without pausing feature delivery."
     scope: "Interface development across the React bridge, interaction-heavy components, and the move to explicit Redux flows."
     decision: "Use a compatibility layer and migrate the product in release-safe steps instead of attempting a replacement launch."
-    outcome: "The broader frontend modernization reduced page-load time by 20%; the improvement cannot be attributed to one migration step."
+    outcome: "The Yandex.Disk web app moved to React during its redesign, for 4M+ monthly users, without stopping feature delivery."
 disciplines:
     - "Frontend modernization"
     - "SPA migration"
@@ -198,10 +198,8 @@ between a better architecture and a working product:
 4. Migrate shared state and complete flows to Redux.
 5. Continue shipping product work while the old framework steadily lost ground.
 
-The broader Yandex.Disk frontend modernization reduced page-load time by 20%.
-I cannot publicly separate the measurement or attribute that result to one
-migration step, but it was a useful reminder that modernization only earns its
-keep when users feel the difference.
+That is how the Yandex.Disk web app, used by more than 4 million people a
+month, moved from an internal UI framework to React during its redesign.
 
 The new design made the change visible to users. The staged migration made it
 survivable for the team.
