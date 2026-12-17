@@ -1,0 +1,82 @@
+---
+import StyleSwitcher from "../components/styles/StyleSwitcher.astro";
+import { siteIdentity } from "../data/site";
+import type { StyleSlug } from "../data/styles";
+import "../styles/style-fonts.css";
+
+interface Props {
+    style: StyleSlug;
+    name: string;
+    background: string;
+    tone: "light" | "dark";
+}
+
+const { style, name, background, tone } = Astro.props;
+const umamiWebsiteId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID;
+const enableUmami = import.meta.env.PROD && Boolean(umamiWebsiteId);
+// Style variants are previews of the homepage, so search engines index only "/".
+const canonicalUrl = new URL("/", Astro.site);
+---
+
+<html lang="en" data-style={style}>
+    <head>
+        <meta charset="utf-8" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="icon" href="/favicon.ico" />
+        <meta name="viewport" content="width=device-width" />
+        <meta name="description" content={siteIdentity.description} />
+        <meta name="robots" content="noindex, follow" />
+        <meta name="color-scheme" content={tone} />
+        <link rel="canonical" href={canonicalUrl} />
+        {
+            enableUmami && (
+                <script
+                    is:inline
+                    defer
+                    src="https://analytics.darthvictor.xyz/script.js"
+                    data-website-id={umamiWebsiteId}
+                    data-domains="darthvictor.xyz,www.darthvictor.xyz"
+                />
+            )
+        }
+        <title>{`${siteIdentity.title} · ${name} style`}</title>
+    </head>
+    <body id="top" style={`background: ${background}`}>
+        <slot />
+        <StyleSwitcher current={style} tone={tone} />
+    </body>
+</html>
+
+<style>
+    :global(*),
+    :global(*::before),
+    :global(*::after) {
+        box-sizing: border-box;
+    }
+
+    :global(body) {
+        margin: 0;
+        -webkit-font-smoothing: antialiased;
+        text-size-adjust: 100%;
+    }
+
+    :global(html) {
+        scroll-behavior: smooth;
+    }
+
+    :global(img) {
+        display: block;
+        max-inline-size: 100%;
+    }
+
+    :global(:focus-visible) {
+        outline: 3px solid currentColor;
+        outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        :global(html) {
+            scroll-behavior: auto;
+        }
+    }
+</style>

@@ -16,7 +16,7 @@
         "format": "biome format --write .",
         "format:check": "biome format .",
         "test": "pnpm test:unit",
-        "test:output": "node --test tests/output.production.test.mjs",
+        "test:output": "node --test tests/output.production.test.mjs tests/output.styles.test.mjs",
         "test:output:preview": "pnpm build:preview && node --test tests/output.preview.test.mjs",
         "test:output:production": "pnpm build && pnpm test:output",
         "test:unit": "vitest run",

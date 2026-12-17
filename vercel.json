@@ -27,5 +27,67 @@
             ]
         }
     ],
-    "trailingSlash": true
+    "trailingSlash": true,
+    "redirects": [
+        {
+            "source": "/",
+            "has": [
+                {
+                    "type": "query",
+                    "key": "style",
+                    "value": "swiss"
+                }
+            ],
+            "destination": "/styles/swiss/",
+            "permanent": false
+        },
+        {
+            "source": "/",
+            "has": [
+                {
+                    "type": "query",
+                    "key": "style",
+                    "value": "editorial"
+                }
+            ],
+            "destination": "/styles/editorial/",
+            "permanent": false
+        },
+        {
+            "source": "/",
+            "has": [
+                {
+                    "type": "query",
+                    "key": "style",
+                    "value": "terminal"
+                }
+            ],
+            "destination": "/styles/terminal/",
+            "permanent": false
+        },
+        {
+            "source": "/",
+            "has": [
+                {
+                    "type": "query",
+                    "key": "style",
+                    "value": "blueprint"
+                }
+            ],
+            "destination": "/styles/blueprint/",
+            "permanent": false
+        },
+        {
+            "source": "/",
+            "has": [
+                {
+                    "type": "query",
+                    "key": "style",
+                    "value": "brutalist"
+                }
+            ],
+            "destination": "/styles/brutalist/",
+            "permanent": false
+        }
+    ]
 }

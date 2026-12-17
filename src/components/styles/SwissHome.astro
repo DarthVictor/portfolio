@@ -1,0 +1,396 @@
+---
+import { siteIdentity, profileLinks } from "../../data/site";
+import { headlineFacts } from "../../data/styles";
+import type { StyleHomeData } from "../../lib/style-home";
+
+interface Props {
+    data: StyleHomeData;
+}
+
+const { data } = Astro.props;
+const [firstName, ...lastNames] = siteIdentity.name.split(" ");
+---
+
+<div class="swiss">
+    <div class="container">
+        <header class="masthead">
+            <a class="mark" href="#top" aria-label="Back to top">VF</a>
+            <nav aria-label="Primary">
+                <a href="/work/">Work</a>
+                <a href="/writing/">Writing</a>
+                <a href="#experience-heading">Experience</a>
+                <!--email_off-->
+                <a class="accent" href={data.contactHref}>Contact ↗</a>
+                <!--/email_off-->
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero" aria-labelledby="introduction-heading">
+                <div class="index">
+                    <span>01 / {siteIdentity.roleLowercase}</span>
+                    <span>Tel Aviv-Yafo, Israel</span>
+                    <span class="accent">● Most recently at Tolstoy</span>
+                </div>
+                <h1 id="introduction-heading">
+                    {firstName}<br />{lastNames.join(" ")}
+                </h1>
+                <div class="hero-bottom">
+                    <p class="lead">
+                        I build full-stack products on Node.js, TypeScript, React
+                        and AWS — mostly around integrations and payments.
+                    </p>
+                    <div class="actions">
+                        <!--email_off-->
+                        <a class="button primary" href={data.contactHref}
+                            >Discuss a role ↗</a
+                        >
+                        <!--/email_off-->
+                        <a class="button" href={profileLinks.cv}>Download CV ↓</a>
+                    </div>
+                </div>
+            </section>
+
+            <dl class="facts">
+                {
+                    headlineFacts.map((fact) => (
+                        <div>
+                            <dt>{fact.label}</dt>
+                            <dd>{fact.value}</dd>
+                        </div>
+                    ))
+                }
+            </dl>
+
+            <section class="block" aria-labelledby="selected-work-heading">
+                <div class="block-heading">
+                    <h2 id="selected-work-heading">Selected work</h2>
+                    <a class="mono" href="/work/">All work →</a>
+                </div>
+                <ol class="rows">
+                    {
+                        data.work.map((item, index) => (
+                            <li class="work-row">
+                                <span class="mono accent">
+                                    {String(index + 1).padStart(2, "0")}
+                                </span>
+                                <h3>
+                                    {item.href ? (
+                                        <a href={item.href}>
+                                            {item.title}
+                                            <span aria-hidden="true">
+                                                {item.external ? " ↗" : " →"}
+                                            </span>
+                                        </a>
+                                    ) : (
+                                        item.title
+                                    )}
+                                </h3>
+                                <p>
+                                    <span class="meta">{item.meta}</span>
+                                    {item.summary}
+                                </p>
+                            </li>
+                        ))
+                    }
+                </ol>
+            </section>
+
+            <section class="block" aria-labelledby="experience-heading">
+                <h2 id="experience-heading">Experience</h2>
+                <ol class="rows">
+                    {
+                        data.experience.map((item) => (
+                            <li class="experience-row">
+                                <span class="mono muted">{item.years}</span>
+                                <span class="company">{item.company}</span>
+                                <span>{item.title}</span>
+                            </li>
+                        ))
+                    }
+                </ol>
+            </section>
+        </main>
+    </div>
+</div>
+
+<style>
+    .swiss {
+        --ink: #0a0a0a;
+        --muted: #4a4a4a;
+        --line: #d4d4d4;
+        --accent: #0040e0;
+
+        background: #ffffff;
+        color: var(--ink);
+        font-family: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+        line-height: 1.5;
+    }
+
+    .container {
+        max-inline-size: 75rem;
+        margin: 0 auto;
+        padding: 0 2.5rem;
+    }
+
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    a:hover {
+        color: var(--accent);
+    }
+
+    .accent {
+        color: var(--accent);
+    }
+
+    .muted {
+        color: var(--muted);
+    }
+
+    .mono {
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 0.8125rem;
+    }
+
+    .masthead {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        padding: 1.75rem 0;
+        border-block-end: 2px solid var(--ink);
+    }
+
+    .mark {
+        font-size: 1.375rem;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 2rem;
+        font-size: 0.9375rem;
+        font-weight: 500;
+    }
+
+    nav a {
+        display: inline-flex;
+        align-items: center;
+        min-block-size: 2.75rem;
+    }
+
+    .hero {
+        padding: 3.5rem 0 3rem;
+    }
+
+    .index {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.5rem;
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 0.75rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--muted);
+    }
+
+    .index span {
+        flex: 1 1 12rem;
+    }
+
+    .index .accent {
+        color: var(--accent);
+    }
+
+    h1 {
+        margin: 2.5rem 0 0;
+        font-size: clamp(4rem, 12vw, 10.5rem);
+        font-weight: 800;
+        line-height: 0.86;
+        letter-spacing: -0.065em;
+    }
+
+    .hero-bottom {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: 2.5rem;
+        margin-block-start: 3rem;
+    }
+
+    .lead {
+        flex: 2 1 26rem;
+        margin: 0;
+        font-size: clamp(1.375rem, 2.4vw, 1.75rem);
+        font-weight: 500;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+    }
+
+    .actions {
+        display: flex;
+        flex: 1 1 16rem;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+
+    .button {
+        display: inline-flex;
+        align-items: center;
+        min-block-size: 3rem;
+        padding: 0 1.375rem;
+        border: 2px solid var(--ink);
+        font-size: 0.9375rem;
+        font-weight: 700;
+    }
+
+    .button.primary {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: #ffffff;
+    }
+
+    .button.primary:hover {
+        border-color: var(--ink);
+        background: var(--ink);
+        color: #ffffff;
+    }
+
+    .facts {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+        margin: 0;
+        border-block: 2px solid var(--ink);
+    }
+
+    .facts div {
+        display: flex;
+        flex-direction: column-reverse;
+        justify-content: flex-end;
+        gap: 0.5rem;
+        padding: 1.75rem 1.5rem 1.75rem 0;
+    }
+
+    .facts div + div {
+        padding-inline-start: 1.5rem;
+        border-inline-start: 1px solid var(--line);
+    }
+
+    .facts dd {
+        margin: 0;
+        font-size: 4rem;
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.05em;
+    }
+
+    .facts div:last-child dd {
+        color: var(--accent);
+    }
+
+    .facts dt {
+        font-size: 0.875rem;
+        color: var(--muted);
+    }
+
+    .block {
+        padding-block-start: 4.5rem;
+    }
+
+    .block:last-child {
+        padding-block-end: 5rem;
+    }
+
+    .block-heading {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 1rem;
+    }
+
+    h2 {
+        margin: 0;
+        font-size: clamp(2rem, 4vw, 2.75rem);
+        font-weight: 800;
+        letter-spacing: -0.04em;
+    }
+
+    .rows {
+        margin: 1.75rem 0 0;
+        padding: 0;
+        list-style: none;
+        border-block-start: 2px solid var(--ink);
+    }
+
+    .rows li {
+        border-block-end: 1px solid var(--line);
+    }
+
+    .work-row {
+        display: grid;
+        grid-template-columns: 3rem minmax(0, 3fr) minmax(0, 2fr);
+        gap: 1.5rem;
+        align-items: baseline;
+        padding: 1.625rem 0;
+    }
+
+    .work-row h3 {
+        margin: 0;
+        font-size: clamp(1.5rem, 2.6vw, 1.875rem);
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+    }
+
+    .work-row p {
+        margin: 0;
+        font-size: 0.9375rem;
+        color: var(--muted);
+    }
+
+    .meta {
+        display: block;
+        margin-block-end: 0.25rem;
+        color: var(--ink);
+        font-weight: 500;
+    }
+
+    .experience-row {
+        display: grid;
+        grid-template-columns: 11rem minmax(0, 1fr) minmax(0, 1.5fr);
+        gap: 1.5rem;
+        align-items: baseline;
+        padding: 1.375rem 0;
+        font-size: 1.0625rem;
+    }
+
+    .company {
+        font-weight: 700;
+    }
+
+    @media (max-width: 48rem) {
+        .container {
+            padding: 0 1.25rem;
+        }
+
+        .work-row,
+        .experience-row {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 0.5rem;
+        }
+
+        .facts div,
+        .facts div + div {
+            padding-inline: 0;
+            border-inline-start: 0;
+            border-block-start: 1px solid var(--line);
+        }
+    }
+</style>

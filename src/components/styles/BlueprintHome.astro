@@ -1,0 +1,438 @@
+---
+import { profileLinks, siteIdentity } from "../../data/site";
+import type { StyleHomeData } from "../../lib/style-home";
+
+interface Props {
+    data: StyleHomeData;
+}
+
+const { data } = Astro.props;
+const diagram = [
+    { label: "Input", title: "Customer prompt" },
+    { label: "Agent", title: "Prompt-based skills" },
+    {
+        label: "Built from scratch",
+        title: "Integrations platform",
+        detail: "API · auth · data layer · monitoring",
+        primary: true,
+    },
+    { label: "Output", title: "30+ third-party APIs", dashed: true },
+];
+---
+
+<div class="blueprint">
+    <div class="container">
+        <header class="masthead">
+            <a class="mark" href="#top">VF / SYSTEMS</a>
+            <nav aria-label="Primary">
+                <a href="/work/">Work</a>
+                <a href="/writing/">Writing</a>
+                <a href="#experience-heading">Experience</a>
+                <!--email_off-->
+                <a class="accent" href={data.contactHref}>Contact ↗</a>
+                <!--/email_off-->
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero" aria-labelledby="introduction-heading">
+                <div class="hero-text">
+                    <p class="label accent">Sheet 01 — {siteIdentity.role}</p>
+                    <h1 id="introduction-heading">{siteIdentity.name}</h1>
+                    <p class="lead">
+                        I design and build the systems between products and the
+                        services they depend on — integrations, payments, and the
+                        infrastructure under them.
+                    </p>
+                </div>
+                <div class="actions">
+                    <!--email_off-->
+                    <a class="button primary" href={data.contactHref}>Discuss a role ↗</a>
+                    <!--/email_off-->
+                    <a class="button" href={profileLinks.cv}>Download CV ↓</a>
+                </div>
+            </section>
+
+            <figure class="diagram">
+                <figcaption class="label">
+                    Fig. 1 — Tolstoy AI agent integrations platform, 2024–2026
+                </figcaption>
+                <ol>
+                    {
+                        diagram.map((node) => (
+                            <li class:list={{ primary: node.primary, dashed: node.dashed }}>
+                                <span class="label">{node.label}</span>
+                                <span class="node-title">{node.title}</span>
+                                {node.detail && <span class="detail">{node.detail}</span>}
+                            </li>
+                        ))
+                    }
+                </ol>
+            </figure>
+
+            <section class="block" aria-labelledby="selected-work-heading">
+                <h2 id="selected-work-heading">Selected work</h2>
+                <ul class="cards">
+                    {
+                        data.work.map((item) => (
+                            <li>
+                                <p class="label accent">
+                                    {item.meta}
+                                    {item.external && " ↗"}
+                                </p>
+                                <h3>
+                                    {item.href ? <a href={item.href}>{item.title}</a> : item.title}
+                                </h3>
+                                <p class="summary">{item.summary}</p>
+                            </li>
+                        ))
+                    }
+                </ul>
+            </section>
+
+            <section class="block" aria-labelledby="experience-heading">
+                <h2 id="experience-heading">Experience</h2>
+                <div class="table-box">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Period</th>
+                                <th scope="col">Company</th>
+                                <th scope="col">Role</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {
+                                data.experience.map((item) => (
+                                    <tr>
+                                        <td class="period">{item.years}</td>
+                                        <th scope="row">{item.company}</th>
+                                        <td>{item.title}</td>
+                                    </tr>
+                                ))
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+
+<style>
+    .blueprint {
+        --text: #eaf2fb;
+        --muted: #b4c8de;
+        --line: rgb(143 211 255 / 45%);
+        --line-soft: rgb(143 211 255 / 25%);
+        --panel: rgb(11 37 69 / 88%);
+        --accent: #8fd3ff;
+        --mono: "IBM Plex Mono", ui-monospace, monospace;
+
+        background-color: #0b2545;
+        background-image:
+            linear-gradient(rgb(143 211 255 / 8%) 1px, transparent 1px),
+            linear-gradient(90deg, rgb(143 211 255 / 8%) 1px, transparent 1px);
+        background-size: 2rem 2rem;
+        color: var(--text);
+        font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+        line-height: 1.55;
+    }
+
+    .container {
+        max-inline-size: 72rem;
+        margin: 0 auto;
+        padding: 0 2.5rem;
+    }
+
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    a:hover {
+        color: var(--accent);
+    }
+
+    .accent {
+        color: var(--accent);
+    }
+
+    .label {
+        margin: 0;
+        font-family: var(--mono);
+        font-size: 0.75rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+    }
+
+    .masthead {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        padding: 1.5rem 0;
+        border-block-end: 1px solid rgb(143 211 255 / 35%);
+    }
+
+    .mark {
+        font-family: var(--mono);
+        font-size: 0.875rem;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 1.75rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+    }
+
+    nav a {
+        display: inline-flex;
+        align-items: center;
+        min-block-size: 2.75rem;
+    }
+
+    .hero {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: 3rem;
+        padding: 4rem 0 2.5rem;
+    }
+
+    .hero-text {
+        flex: 3 1 35rem;
+    }
+
+    h1 {
+        margin: 1.125rem 0 0;
+        font-size: clamp(3.25rem, 8vw, 6.5rem);
+        font-weight: 700;
+        line-height: 0.95;
+        letter-spacing: -0.04em;
+    }
+
+    .lead {
+        max-inline-size: 46ch;
+        margin: 1.5rem 0 0;
+        font-size: 1.3125rem;
+        color: #c5d6ea;
+    }
+
+    .actions {
+        display: flex;
+        flex: 1 1 16rem;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+
+    .button {
+        display: inline-flex;
+        align-items: center;
+        min-block-size: 3rem;
+        padding: 0 1.375rem;
+        border: 1px solid rgb(143 211 255 / 60%);
+        border-radius: 4px;
+        font-weight: 600;
+    }
+
+    .button.primary {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: #0b2545;
+    }
+
+    .button.primary:hover {
+        background: #c4e8ff;
+        color: #0b2545;
+    }
+
+    .diagram {
+        margin: 0 0 3.5rem;
+        padding: 1.75rem;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: rgb(11 37 69 / 75%);
+    }
+
+    .diagram figcaption {
+        color: #a9c1db;
+    }
+
+    .diagram ol {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2.25rem;
+        margin: 1.5rem 0 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .diagram li {
+        position: relative;
+        display: flex;
+        flex: 1 1 9rem;
+        flex-direction: column;
+        gap: 0.375rem;
+        padding: 1rem;
+        border: 1px solid rgb(143 211 255 / 60%);
+        border-radius: 4px;
+        text-align: center;
+    }
+
+    .diagram li + li::before {
+        content: "→";
+        position: absolute;
+        inset-block-start: 50%;
+        inset-inline-start: -1.75rem;
+        translate: 0 -50%;
+        color: var(--accent);
+        font-size: 1.375rem;
+    }
+
+    .diagram li.primary {
+        flex-grow: 1.4;
+        border: 2px solid var(--accent);
+        background: rgb(143 211 255 / 10%);
+    }
+
+    .diagram li.primary .label {
+        color: var(--accent);
+    }
+
+    .diagram li.dashed {
+        border-style: dashed;
+    }
+
+    .diagram .label {
+        font-size: 0.6875rem;
+        color: #a9c1db;
+    }
+
+    .node-title {
+        font-weight: 600;
+    }
+
+    .detail {
+        font-size: 0.8125rem;
+        color: #c5d6ea;
+    }
+
+    .block {
+        padding-block-end: 3.5rem;
+    }
+
+    .block:last-child {
+        padding-block-end: 5rem;
+    }
+
+    h2 {
+        margin: 0;
+        font-size: 2.25rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+    }
+
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+        gap: 1rem;
+        margin: 1.5rem 0 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .cards li {
+        padding: 1.5rem;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: var(--panel);
+    }
+
+    .cards h3 {
+        margin: 0.75rem 0 0;
+        font-size: 1.375rem;
+        font-weight: 600;
+        line-height: 1.25;
+    }
+
+    .summary {
+        margin: 0.625rem 0 0;
+        font-size: 0.9375rem;
+        color: #c5d6ea;
+    }
+
+    .table-box {
+        margin-block-start: 1.5rem;
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: var(--panel);
+    }
+
+    table {
+        inline-size: 100%;
+        min-inline-size: 34rem;
+        border-collapse: collapse;
+        font-size: 0.9375rem;
+    }
+
+    thead th {
+        padding: 0.875rem 1.25rem;
+        font-family: var(--mono);
+        font-size: 0.6875rem;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-align: start;
+        text-transform: uppercase;
+        color: #a9c1db;
+    }
+
+    tbody tr {
+        border-block-start: 1px solid var(--line-soft);
+    }
+
+    tbody th,
+    td {
+        padding: 0.875rem 1.25rem;
+        text-align: start;
+    }
+
+    tbody th {
+        font-weight: 600;
+    }
+
+    .period {
+        font-family: var(--mono);
+        font-size: 0.8125rem;
+        color: #c5d6ea;
+        white-space: nowrap;
+    }
+
+    @media (max-width: 48rem) {
+        .container {
+            padding: 0 1.25rem;
+        }
+
+        .diagram ol {
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .diagram li {
+            flex: 0 0 auto;
+        }
+
+        .diagram li + li::before {
+            content: "↓";
+            inset-block-start: -1.75rem;
+            inset-inline-start: 50%;
+            translate: -50% 0;
+        }
+    }
+</style>

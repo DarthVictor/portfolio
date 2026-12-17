@@ -1,0 +1,41 @@
+---
+import BlueprintHome from "../../components/styles/BlueprintHome.astro";
+import BrutalistHome from "../../components/styles/BrutalistHome.astro";
+import EditorialHome from "../../components/styles/EditorialHome.astro";
+import SwissHome from "../../components/styles/SwissHome.astro";
+import TerminalHome from "../../components/styles/TerminalHome.astro";
+import { type StyleSlug, styleDirections } from "../../data/styles";
+import StyleLayout from "../../layouts/StyleLayout.astro";
+import { getStyleHomeData } from "../../lib/style-home";
+
+export function getStaticPaths() {
+    return styleDirections.map((direction) => ({
+        params: { style: direction.slug },
+        props: { direction },
+    }));
+}
+
+const { direction } = Astro.props;
+const data = await getStyleHomeData();
+
+const pages = {
+    swiss: { Home: SwissHome, background: "#ffffff", tone: "light" },
+    editorial: { Home: EditorialHome, background: "#ffffff", tone: "light" },
+    terminal: { Home: TerminalHome, background: "#0c100e", tone: "dark" },
+    blueprint: { Home: BlueprintHome, background: "#0b2545", tone: "dark" },
+    brutalist: { Home: BrutalistHome, background: "#f4f1ea", tone: "light" },
+} as const satisfies Record<
+    StyleSlug,
+    { Home: unknown; background: string; tone: "light" | "dark" }
+>;
+const { Home, background, tone } = pages[direction.slug];
+---
+
+<StyleLayout
+    style={direction.slug}
+    name={direction.name}
+    background={background}
+    tone={tone}
+>
+    <Home data={data} />
+</StyleLayout>
