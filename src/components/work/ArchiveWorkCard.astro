@@ -1,34 +1,51 @@
 ---
-import type { WorkEntry } from "../../lib/work-content";
-import { getWorkHref } from "../../lib/work-entries";
-
 interface Props {
-    entry: WorkEntry;
     number: string;
+    meta: string;
+    title: string;
+    href: string;
+    summary: string;
+    tags: readonly string[];
+    role?: string;
+    draft?: boolean;
+    external?: boolean;
+    headingLevel?: 2 | 3;
+    class?: string;
 }
 
-const { entry, number } = Astro.props;
-const { data } = entry;
+const {
+    number,
+    meta,
+    title,
+    href,
+    summary,
+    tags,
+    role,
+    draft,
+    external,
+    headingLevel = 2,
+    class: className,
+} = Astro.props;
+const Heading = `h${headingLevel}` as const;
 ---
 
-<li class="archive-card">
+<li class:list={["archive-card", className]}>
     <article>
         <div class="card-topline">
             <span class="work-number" aria-hidden="true">{number}</span>
-            {data.draft && <span class="draft-label type-label">Draft</span>}
+            {draft && <span class="draft-label type-label">Draft</span>}
         </div>
-        <p class="work-meta type-label">
-            {data.employerLabel} · {data.period}
-        </p>
-        <h2 class="type-card-title">
-            <a href={getWorkHref(entry.id)}>{data.title}</a>
-        </h2>
-        <p class="summary">{data.summary}</p>
-        <p class="role">{data.role}</p>
+        <p class="work-meta type-label">{meta}</p>
+        <Heading class="card-title type-card-title">
+            <a href={href}>
+                {title}
+                {external && <span aria-hidden="true">↗</span>}
+            </a>
+        </Heading>
+        <p class="summary">{summary}</p>
+        {role && <p class="role">{role}</p>}
         <ul class="tag-list" aria-label="Disciplines and technologies">
-            {[...data.disciplines, ...data.technologies].map((tag) => (
-                <li>{tag}</li>
-            ))}
+            {tags.map((tag) => <li>{tag}</li>)}
         </ul>
     </article>
 </li>
@@ -67,17 +84,21 @@ const { data } = entry;
         margin-block-start: var(--space-6);
     }
 
-    h2 {
+    .card-title {
         max-inline-size: 22ch;
         margin-block-start: var(--space-3);
     }
 
-    h2 a {
+    .card-title a {
         text-decoration-color: transparent;
         transition: color var(--motion-fast) var(--easing-standard);
     }
 
-    h2 a:hover {
+    .card-title a span {
+        margin-inline-start: 0.2em;
+    }
+
+    .card-title a:hover {
         color: var(--color-accent);
     }
 

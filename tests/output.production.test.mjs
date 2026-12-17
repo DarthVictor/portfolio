@@ -177,6 +177,14 @@ test("production work archive contains published case studies and routes", () =>
     assert.match(workHtml, /href="\/#about-heading"/);
     assert.match(workHtml, /href="\/#contact-heading"/);
     assert.match(workHtml, /href="#top"/);
+    assert.match(
+        workHtml,
+        /<h2 id="personal-projects-heading"[^>]*>Personal projects<\/h2>/,
+    );
+    assert.match(
+        workHtml,
+        /href="https:\/\/israel-election-results\.darthvictor\.xyz"/,
+    );
     assertNoClientJavaScript(workHtml, "production work archive");
 
     for (const {

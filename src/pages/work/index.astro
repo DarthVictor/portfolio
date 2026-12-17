@@ -1,7 +1,9 @@
 ---
 import ArchiveWorkCard from "../../components/work/ArchiveWorkCard.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
+import { personalProjects } from "../../data/homepage";
 import { getVisibleWorkEntries } from "../../lib/work-content";
+import { getWorkHref } from "../../lib/work-entries";
 
 const entries = await getVisibleWorkEntries();
 const workUrl = new URL("/work/", Astro.site).href;
@@ -45,8 +47,17 @@ const workStructuredData = {
                 <ol class="work-list">
                     {entries.map((entry, index) => (
                         <ArchiveWorkCard
-                            entry={entry}
                             number={String(index + 1).padStart(2, "0")}
+                            meta={`${entry.data.employerLabel} · ${entry.data.period}`}
+                            title={entry.data.title}
+                            href={getWorkHref(entry.id)}
+                            summary={entry.data.summary}
+                            role={entry.data.role}
+                            draft={entry.data.draft}
+                            tags={[
+                                ...entry.data.disciplines,
+                                ...entry.data.technologies,
+                            ]}
                         />
                     ))}
                 </ol>
@@ -60,6 +71,32 @@ const workStructuredData = {
                     </p>
                     <a href="/#selected-work-heading">View selected work summary</a>
                 </div>
+            )
+        }
+
+        {
+            personalProjects.length > 0 && (
+                <section
+                    class="projects"
+                    aria-labelledby="personal-projects-heading"
+                >
+                    <h2 id="personal-projects-heading">Personal projects</h2>
+                    <ol class="work-list">
+                        {personalProjects.map((project, index) => (
+                            <ArchiveWorkCard
+                                class="project-card"
+                                number={String(index + 1).padStart(2, "0")}
+                                meta={project.meta}
+                                title={project.title}
+                                href={project.href}
+                                summary={project.summary}
+                                tags={project.technologies}
+                                external
+                                headingLevel={3}
+                            />
+                        ))}
+                    </ol>
+                </section>
             )
         }
     </section>
@@ -97,6 +134,20 @@ const workStructuredData = {
         gap: var(--space-5);
         margin-block-start: var(--space-8);
         list-style: none;
+    }
+
+    .projects {
+        margin-block-start: var(--space-9);
+    }
+
+    .projects h2 {
+        font-size: var(--font-size-heading);
+        letter-spacing: var(--letter-spacing-heading);
+        line-height: var(--line-height-heading);
+    }
+
+    .projects .work-list {
+        margin-block-start: var(--space-6);
     }
 
     .empty-state {

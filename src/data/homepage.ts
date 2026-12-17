@@ -82,6 +82,15 @@ export const selectedWork = [
     },
 ] satisfies readonly SelectedWorkItem[];
 
+/** Selected work without a case study that links to a live project. */
+export const personalProjects = selectedWork.flatMap((work) => {
+    const link = "externalLinks" in work ? work.externalLinks?.[0] : undefined;
+
+    return work.caseStudySlugs.length === 0 && link
+        ? [{ ...work, href: link.href }]
+        : [];
+});
+
 export const experience = [
     {
         company: "Tolstoy",
