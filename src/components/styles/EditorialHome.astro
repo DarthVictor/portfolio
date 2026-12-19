@@ -108,10 +108,16 @@ const alsoRead = [
                     {
                         data.experience.map((item) => (
                             <li>
-                                <p class="period">{item.period}</p>
-                                <h3>{item.company}</h3>
-                                <p class="role">{item.title}</p>
-                                <p class="note">{item.highlights[0]}</p>
+                                <div>
+                                    <p class="period">{item.period}</p>
+                                    <h3>{item.company}</h3>
+                                    <p class="role">{item.title}</p>
+                                </div>
+                                <ul class="highlights">
+                                    {item.highlights.map((highlight) => (
+                                        <li>{highlight}</li>
+                                    ))}
+                                </ul>
                             </li>
                         ))
                     }
@@ -373,17 +379,18 @@ const alsoRead = [
     }
 
     .experience ol {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
-        gap: 2rem;
         margin: 1.5rem 0 0;
         padding: 0;
         list-style: none;
+        border-block-start: 2px solid var(--ink);
     }
 
-    .experience li {
-        padding-block-start: 1rem;
-        border-block-start: 2px solid var(--ink);
+    .experience ol > li {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+        gap: 1rem 3rem;
+        padding: 1.75rem 0;
+        border-block-end: 1px solid var(--line);
     }
 
     .period {
@@ -404,16 +411,37 @@ const alsoRead = [
         font-size: 0.9375rem;
     }
 
-    .note {
-        margin: 0.75rem 0 0;
-        font-size: 0.9375rem;
-        line-height: 1.55;
-        color: #3a443e;
+    .highlights {
+        display: grid;
+        gap: 0.75rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        font-family: var(--serif);
+        font-size: 1.125rem;
+        line-height: 1.5;
+        color: #2c3631;
+    }
+    
+    .highlights li {
+        position: relative;
+        padding-inline-start: 1.75rem;
+    }
+    
+    .highlights li::before {
+        content: "—";
+        position: absolute;
+        inset-inline-start: 0;
+        color: var(--accent);
     }
 
     @media (max-width: 48rem) {
         .container {
             padding: 0 1.25rem;
+        }
+
+        .experience ol > li {
+            grid-template-columns: minmax(0, 1fr);
         }
 
         aside {

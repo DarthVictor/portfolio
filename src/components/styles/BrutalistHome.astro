@@ -85,8 +85,15 @@ const fills = ["#a8e6ff", "#b8f2b0", "#ffb3d1", "#ffffff"];
                         data.experience.map((item) => (
                             <li>
                                 <span class="years">{item.years}</span>
-                                <span class="company">{item.company}</span>
-                                <span>{item.title}</span>
+                                <div>
+                                    <h3 class="company">{item.company}</h3>
+                                    <p class="job">{item.title}</p>
+                                </div>
+                                <ul class="highlights">
+                                    {item.highlights.map((highlight) => (
+                                        <li>{highlight}</li>
+                                    ))}
+                                </ul>
                             </li>
                         ))
                     }
@@ -341,15 +348,15 @@ const fills = ["#a8e6ff", "#b8f2b0", "#ffb3d1", "#ffffff"];
         box-shadow: 8px 8px 0 var(--ink);
     }
 
-    .experience li {
+    .experience > li {
         display: grid;
-        grid-template-columns: 9rem minmax(0, 1fr) minmax(0, 1.4fr);
-        gap: 0.5rem 1.5rem;
-        padding: 1.25rem 1.75rem;
-        font-size: 1.0625rem;
+        grid-template-columns: 8rem minmax(0, 1fr) minmax(0, 1.8fr);
+        gap: 0.75rem 1.5rem;
+        align-items: start;
+        padding: 1.5rem 1.75rem;
     }
 
-    .experience li + li {
+    .experience > li + li {
         border-block-start: 3px solid var(--ink);
     }
 
@@ -358,7 +365,41 @@ const fills = ["#a8e6ff", "#b8f2b0", "#ffb3d1", "#ffffff"];
     }
 
     .company {
+        margin: 0;
         font-family: var(--display);
+        font-size: 1.125rem;
+        font-weight: 400;
+        line-height: 1.25;
+    }
+    
+    .job {
+        margin: 0.25rem 0 0;
+        font-weight: 500;
+    }
+    
+    .highlights {
+        display: grid;
+        gap: 0.75rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        line-height: 1.5;
+    }
+    
+    .highlights li {
+        position: relative;
+        padding-inline-start: 1.75rem;
+    }
+    
+    .highlights li::before {
+        content: "";
+        position: absolute;
+        inset-block-start: 0.4em;
+        inset-inline-start: 0;
+        inline-size: 0.75rem;
+        block-size: 0.75rem;
+        border: 2px solid var(--ink);
+        background: var(--accent);
     }
 
     @media (max-width: 48rem) {
@@ -370,7 +411,7 @@ const fills = ["#a8e6ff", "#b8f2b0", "#ffb3d1", "#ffffff"];
             box-shadow: 6px 6px 0 var(--ink);
         }
 
-        .experience li {
+        .experience > li {
             grid-template-columns: minmax(0, 1fr);
         }
     }

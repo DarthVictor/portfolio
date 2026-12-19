@@ -83,18 +83,24 @@ const toSlug = (value: string) =>
 
             <section class="block" aria-labelledby="experience-heading">
                 <h2 id="experience-heading" class="prompt">
-                    <span class="accent" aria-hidden="true">$</span> git log --career --oneline
+                    <span class="accent" aria-hidden="true">$</span> git log --career --stat
                 </h2>
                 <ol class="log">
                     {
                         data.experience.map((item) => (
                             <li>
                                 <span class="years">{item.years}</span>
-                                <span>
-                                    <span class="accent">{toSlug(item.company)}</span>{" "}
-                                    · {item.title}
-                                    <span class="note">{item.highlights[0]}</span>
-                                </span>
+                                <div>
+                                    <h3 class="commit">
+                                        <span class="accent">{toSlug(item.company)}</span>{" "}
+                                        · {item.title}
+                                    </h3>
+                                    <ul class="diff">
+                                        {item.highlights.map((highlight) => (
+                                            <li>{highlight}</li>
+                                        ))}
+                                    </ul>
+                                </div>
                             </li>
                         ))
                     }
@@ -324,11 +330,11 @@ const toSlug = (value: string) =>
         list-style: none;
     }
 
-    .log li {
+    .log > li {
         display: grid;
         grid-template-columns: 8.5rem minmax(0, 1fr);
         gap: 0.5rem 1.25rem;
-        padding: 0.875rem 0;
+        padding: 1.125rem 0;
         border-block-end: 1px dashed var(--line);
     }
 
@@ -336,10 +342,33 @@ const toSlug = (value: string) =>
         color: var(--amber);
     }
 
-    .note {
-        display: block;
-        margin-block-start: 0.25rem;
-        color: var(--muted);
+    .commit {
+        margin: 0;
+        font-size: 0.9375rem;
+        font-weight: 700;
+    }
+    
+    .diff {
+        display: grid;
+        gap: 0.5rem;
+        margin: 0.625rem 0 0;
+        padding: 0;
+        list-style: none;
+        font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+        font-size: 0.9375rem;
+        line-height: 1.55;
+        color: #c4d0c8;
+    }
+    
+    .diff li {
+        display: grid;
+        grid-template-columns: 1.25rem minmax(0, 1fr);
+    }
+    
+    .diff li::before {
+        content: "+";
+        font-family: var(--mono);
+        color: var(--accent);
     }
 
     @media (max-width: 48rem) {
@@ -347,7 +376,7 @@ const toSlug = (value: string) =>
             padding: 0 1.25rem;
         }
 
-        .log li {
+        .log > li {
             grid-template-columns: minmax(0, 1fr);
         }
     }

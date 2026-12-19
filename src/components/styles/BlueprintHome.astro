@@ -92,28 +92,29 @@ const diagram = [
 
             <section class="block" aria-labelledby="experience-heading">
                 <h2 id="experience-heading">Experience</h2>
-                <div class="table-box">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th scope="col">Period</th>
-                                <th scope="col">Company</th>
-                                <th scope="col">Role</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {
-                                data.experience.map((item) => (
-                                    <tr>
-                                        <td class="period">{item.years}</td>
-                                        <th scope="row">{item.company}</th>
-                                        <td>{item.title}</td>
-                                    </tr>
-                                ))
-                            }
-                        </tbody>
-                    </table>
-                </div>
+                <ol class="spec">
+                    {
+                        data.experience.map((item, index) => (
+                            <li>
+                                <div>
+                                    <p class="label">{item.years}</p>
+                                    <h3>{item.company}</h3>
+                                    <p class="job">{item.title}</p>
+                                </div>
+                                <ol class="items">
+                                    {item.highlights.map((highlight, itemIndex) => (
+                                        <li>
+                                            <span class="item-number" aria-hidden="true">
+                                                {`${String(index + 1).padStart(2, "0")}.${itemIndex + 1}`}
+                                            </span>
+                                            <span>{highlight}</span>
+                                        </li>
+                                    ))}
+                                </ol>
+                            </li>
+                        ))
+                    }
+                </ol>
             </section>
         </main>
     </div>
@@ -367,51 +368,77 @@ const diagram = [
         color: #c5d6ea;
     }
 
-    .table-box {
-        margin-block-start: 1.5rem;
-        overflow-x: auto;
+
+
+
+
+
+
+
+    .spec {
+        margin: 1.5rem 0 0;
+        padding: 0;
+        list-style: none;
         border: 1px solid var(--line);
         border-radius: 6px;
         background: var(--panel);
     }
 
-    table {
-        inline-size: 100%;
-        min-inline-size: 34rem;
-        border-collapse: collapse;
-        font-size: 0.9375rem;
+    .spec > li {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+        gap: 1rem 2.5rem;
+        padding: 1.5rem;
     }
 
-    thead th {
-        padding: 0.875rem 1.25rem;
-        font-family: var(--mono);
-        font-size: 0.6875rem;
-        font-weight: 500;
-        letter-spacing: 0.1em;
-        text-align: start;
-        text-transform: uppercase;
-        color: #a9c1db;
-    }
-
-    tbody tr {
+    .spec > li + li {
         border-block-start: 1px solid var(--line-soft);
     }
 
-    tbody th,
-    td {
-        padding: 0.875rem 1.25rem;
-        text-align: start;
+    .spec .label {
+        color: #a9c1db;
     }
 
-    tbody th {
+    .spec h3 {
+        margin: 0.5rem 0 0;
+        font-size: 1.25rem;
         font-weight: 600;
     }
 
-    .period {
-        font-family: var(--mono);
-        font-size: 0.8125rem;
+    .job {
+        margin: 0.25rem 0 0;
+        font-size: 0.9375rem;
         color: #c5d6ea;
-        white-space: nowrap;
+    }
+
+    .items {
+        display: grid;
+        gap: 0.75rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        font-size: 0.9375rem;
+        line-height: 1.55;
+    }
+
+    .items li {
+        display: grid;
+        grid-template-columns: 3rem minmax(0, 1fr);
+        gap: 0.75rem;
+    }
+
+    .item-number {
+        padding-block-start: 0.15em;
+        font-family: var(--mono);
+        font-size: 0.75rem;
+        color: var(--accent);
+    }
+
+    @media (max-width: 48rem) {
+        .spec > li {
+            grid-template-columns: minmax(0, 1fr);
+            padding: 1.25rem;
+        }
     }
 
     @media (max-width: 48rem) {
