@@ -11,17 +11,22 @@ import { siteIdentity } from "../../data/site";
     footer {
         display: flex;
         justify-content: space-between;
+        align-items: center;
         gap: var(--space-4);
-        padding-block: var(--space-6);
-        color: var(--color-text-muted);
-        font-family: var(--font-mono);
-        font-size: var(--font-size-micro);
+        padding-block: var(--space-5) var(--space-6);
+        border-block-start: var(--card-border);
+        font-size: var(--font-size-small);
+        font-weight: var(--font-weight-bold);
     }
 
     footer a {
         display: inline-flex;
         align-items: center;
         min-block-size: 2.75rem;
+        padding: 0 var(--space-4);
+        border: 2px solid var(--color-border);
+        border-radius: var(--radius-pill);
+        background: var(--color-surface);
         text-decoration: none;
     }
 

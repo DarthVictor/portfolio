@@ -27,9 +27,10 @@ export const styleDirections = [
         summary: "Technical drawings of the systems behind the work.",
     },
     {
-        slug: "brutalist",
-        name: "Neo-Brutalist",
-        summary: "Bold colour blocks, thick outlines, and hard shadows.",
+        slug: "classic",
+        name: "Classic",
+        summary:
+            "The original warm paper and terracotta design, with dark mode.",
     },
 ] as const satisfies readonly StyleDirection[];
 

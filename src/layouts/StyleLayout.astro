@@ -8,7 +8,7 @@ interface Props {
     style: StyleSlug;
     name: string;
     background: string;
-    tone: "light" | "dark";
+    tone: "light" | "dark" | "auto";
 }
 
 const { style, name, background, tone } = Astro.props;
@@ -26,7 +26,7 @@ const canonicalUrl = new URL("/", Astro.site);
         <meta name="viewport" content="width=device-width" />
         <meta name="description" content={siteIdentity.description} />
         <meta name="robots" content="noindex, follow" />
-        <meta name="color-scheme" content={tone} />
+        <meta name="color-scheme" content={tone === "auto" ? "dark light" : tone} />
         <link rel="canonical" href={canonicalUrl} />
         {
             enableUmami && (

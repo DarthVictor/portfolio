@@ -52,7 +52,7 @@ test("production homepage has the planned semantic structure", () => {
     }));
 
     expectHeadings(headings, [
-        { level: 1, text: "Victor Follet, senior full-stack engineer" },
+        { level: 1, text: "Victor Follet" },
         { level: 2, text: "Selected work" },
         { level: 2, text: "Experience" },
         { level: 2, text: "Capabilities" },
@@ -280,23 +280,34 @@ test("production work archive contains published case studies and routes", () =>
     );
 });
 
-test("production uses only the system-aware Paper Terracotta palette", () => {
-    const indexHtml = readOutput(indexPath);
-    const styles = readPageStyles(indexHtml);
-
+test("production uses the light Neo-Brutalist palette on every page type", () => {
     for (const themePath of removedThemePaths) {
         assert.equal(existsSync(themePath), false);
     }
 
-    assert.doesNotMatch(indexHtml, /data-palette|theme-comparison/);
-    assert.match(styles, /prefers-color-scheme:\s*light/);
-    assert.match(styles, /data-theme=["']?dark["']?/);
-    assert.match(styles, /data-theme=["']?light["']?/);
-    assert.match(styles, /--color-background:\s*#0d1424/);
-    assert.match(styles, /--color-background:\s*#f3f0e9/);
-    assert.match(styles, /--color-accent:\s*#ff9a78/);
-    assert.match(styles, /--color-accent:\s*#a34124/);
-    assert.match(styles, /outline-color:\s*var\(--color-panel-accent\)/);
+    const pages = [
+        indexPath,
+        workIndexPath,
+        writingIndexPath,
+        ...caseStudies.map(({ slug }) => workPagePath(slug)),
+        ...writingPieces.map(({ slug }) => writingPagePath(slug)),
+    ];
+
+    for (const page of pages) {
+        const html = readOutput(page);
+        const styles = readPageStyles(html);
+
+        assert.doesNotMatch(html, /data-palette|theme-comparison|data-style=/);
+        assert.doesNotMatch(styles, /prefers-color-scheme/, page);
+        assert.doesNotMatch(styles, /data-theme/, page);
+        assert.match(styles, /--color-background:\s*#f4f1ea/, page);
+        assert.match(styles, /--color-highlight:\s*#ffd400/, page);
+        assert.match(styles, /--font-display:\s*"Archivo Black"/, page);
+        assert.match(styles, /font-family:\s*"?Space Grotesk/, page);
+    }
+
+    const indexStyles = readPageStyles(readOutput(indexPath));
+    assert.match(indexStyles, /outline-color:\s*var\(--color-panel-accent\)/);
 });
 
 test("production writing archive lists published articles", () => {
@@ -386,7 +397,10 @@ test("production root-relative links resolve", () => {
 
 // Writing pages must not let readers date the projects: no dates in text, meta or JSON-LD.
 function assertNoDates(html, label) {
-    const text = html.replace(/<[^>]+>/g, " ");
+    // Only visible text counts: CSS such as unicode-range: U+2000-206F is not a date.
+    const text = html
+        .replace(/<(style|script)\b[\s\S]*?<\/\1>/g, " ")
+        .replace(/<[^>]+>/g, " ");
 
     assert.doesNotMatch(html, /article:(published|modified)_time/, label);
     assert.doesNotMatch(html, /"date(Published|Modified)"/, label);

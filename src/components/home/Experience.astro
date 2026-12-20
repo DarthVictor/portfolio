@@ -1,45 +1,25 @@
 ---
-import { experience } from "../../data/homepage";
+import { getStyleHomeData } from "../../lib/style-home";
 import HomeSection from "./HomeSection.astro";
+
+const { experience } = await getStyleHomeData();
 ---
 
-<HomeSection
-    index="02"
-    headingId="experience-heading"
-    title="Experience"
-    description="More than a decade building product teams and systems across varied domains."
->
-    <ol class="experience-list">
+<HomeSection headingId="experience-heading" title="Experience">
+    <ol class="experience">
         {
             experience.map((item) => (
                 <li>
-                    <article>
-                        <div>
-                            <p class="company type-label">{item.company}</p>
-                            <h3>{item.title}</h3>
-                            <p class="location">{item.location}</p>
-                            <ul class="highlights">
-                                {item.highlights.map((highlight) => (
-                                    <li>{highlight}</li>
-                                ))}
-                            </ul>
-                        </div>
-                        <p class="period">
-                            <time datetime={item.start.datetime}>
-                                {item.start.label}
-                            </time>
-                            {item.end.datetime ? (
-                                <>
-                                    <span>—</span>
-                                    <time datetime={item.end.datetime}>
-                                        {item.end.label}
-                                    </time>
-                                </>
-                            ) : (
-                                <span>— {item.end.label}</span>
-                            )}
-                        </p>
-                    </article>
+                    <p class="years">{item.years}</p>
+                    <div>
+                        <h3 class="company">{item.company}</h3>
+                        <p class="job">{item.title}</p>
+                    </div>
+                    <ul class="highlights">
+                        {item.highlights.map((highlight) => (
+                            <li>{highlight}</li>
+                        ))}
+                    </ul>
                 </li>
             ))
         }
@@ -47,69 +27,75 @@ import HomeSection from "./HomeSection.astro";
 </HomeSection>
 
 <style>
-    .experience-list {
-        border-block-start: 1px solid var(--color-border);
+    .experience {
+        margin-block-start: var(--space-5);
+        overflow: hidden;
         list-style: none;
+        border: var(--card-border);
+        border-radius: var(--radius-medium);
+        background: var(--color-surface);
+        box-shadow: var(--shadow-card);
     }
 
-    article {
+    .experience > li {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        gap: var(--space-5);
+        grid-template-columns: 8rem minmax(0, 1fr) minmax(0, 1.8fr);
+        gap: var(--space-3) var(--space-5);
         align-items: start;
-        padding-block: var(--space-6);
+        padding: var(--space-5) 1.75rem;
+    }
+
+    .experience > li + li {
+        border-block-start: var(--card-border);
+    }
+
+    .years {
+        font-weight: var(--font-weight-bold);
     }
 
     .company {
-        color: var(--color-accent);
+        font-family: var(--font-display);
+        font-size: 1.125rem;
+        font-weight: 400;
+        line-height: 1.25;
     }
 
-    h3 {
-        margin-block-start: var(--space-2);
-        font-size: clamp(1.15rem, 2vw, 1.5rem);
-        font-weight: var(--font-weight-bold);
-        letter-spacing: var(--letter-spacing-heading);
-        line-height: 1.2;
-    }
-
-    .location {
-        margin-block-start: var(--space-3);
-        color: var(--color-text-muted);
-        font-size: 0.875rem;
+    .job {
+        margin-block-start: var(--space-1);
+        font-weight: var(--font-weight-medium);
     }
 
     .highlights {
         display: grid;
-        gap: var(--space-2);
-        max-inline-size: 76ch;
-        margin-block-start: var(--space-5);
-        padding-inline-start: var(--space-4);
-        color: var(--color-text-muted);
+        gap: var(--space-3);
+        list-style: none;
+        line-height: 1.5;
     }
 
-    .highlights li::marker {
-        color: var(--color-accent);
+    .highlights li {
+        position: relative;
+        padding-inline-start: 1.75rem;
     }
 
-    .period {
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--space-2);
-        justify-content: flex-end;
-        color: var(--color-text-muted);
-        font-family: var(--font-mono);
-        font-size: var(--font-size-small);
-        white-space: nowrap;
+    .highlights li::before {
+        content: "";
+        position: absolute;
+        inset-block-start: 0.4em;
+        inset-inline-start: 0;
+        inline-size: 0.75rem;
+        block-size: 0.75rem;
+        border: 2px solid var(--color-border);
+        background: var(--color-highlight);
     }
 
     @media (max-width: 48rem) {
-        article {
-            grid-template-columns: minmax(0, 1fr);
-            gap: var(--space-3);
+        .experience {
+            box-shadow: var(--shadow-small);
         }
 
-        .period {
-            justify-content: flex-start;
+        .experience > li {
+            grid-template-columns: minmax(0, 1fr);
+            padding: var(--space-5);
         }
     }
 </style>

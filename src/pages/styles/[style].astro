@@ -1,6 +1,6 @@
 ---
 import BlueprintHome from "../../components/styles/BlueprintHome.astro";
-import BrutalistHome from "../../components/styles/BrutalistHome.astro";
+import ClassicHome from "../../components/styles/classic/ClassicHome.astro";
 import EditorialHome from "../../components/styles/EditorialHome.astro";
 import SwissHome from "../../components/styles/SwissHome.astro";
 import TerminalHome from "../../components/styles/TerminalHome.astro";
@@ -23,10 +23,14 @@ const pages = {
     editorial: { Home: EditorialHome, background: "#ffffff", tone: "light" },
     terminal: { Home: TerminalHome, background: "#0c100e", tone: "dark" },
     blueprint: { Home: BlueprintHome, background: "#0b2545", tone: "dark" },
-    brutalist: { Home: BrutalistHome, background: "#f4f1ea", tone: "light" },
+    classic: {
+        Home: ClassicHome,
+        background: "var(--color-background)",
+        tone: "auto",
+    },
 } as const satisfies Record<
     StyleSlug,
-    { Home: unknown; background: string; tone: "light" | "dark" }
+    { Home: unknown; background: string; tone: "light" | "dark" | "auto" }
 >;
 const { Home, background, tone } = pages[direction.slug];
 ---

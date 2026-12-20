@@ -3,31 +3,27 @@ import { contactLinks } from "../../data/homepage";
 import { profileLinks, siteIdentity } from "../../data/site";
 ---
 
-<section class="contact-section" aria-labelledby="contact-heading">
+<section class="contact" aria-labelledby="contact-heading">
     <div>
-        <p class="contact-kicker type-label">
-            Hiring for a senior product engineering role?
-        </p>
+        <p class="kicker">Hiring for a senior product engineering role?</p>
         <h2 id="contact-heading">Contact</h2>
-        <p class="contact-lead">Let’s build something dependable.</p>
+        <p class="lead">Let’s build something dependable.</p>
     </div>
-    <div class="contact-actions">
+    <div class="links">
         <!--email_off-->
         <a
-            class="contact-email"
+            class="email"
             href={`mailto:${profileLinks.email}?subject=${encodeURIComponent(siteIdentity.contactSubject)}`}
         >
-            {profileLinks.email}
-            <span aria-hidden="true">↗</span>
+            {profileLinks.email} <span aria-hidden="true">↗</span>
         </a>
         <!--/email_off-->
-        <ul class="contact-list">
+        <ul>
             {
                 contactLinks.map((link) => (
                     <li>
                         <a href={link.href}>
-                            {link.label}{" "}
-                            <span aria-hidden="true">{link.symbol}</span>
+                            {link.label} <span aria-hidden="true">{link.symbol}</span>
                         </a>
                     </li>
                 ))
@@ -37,94 +33,91 @@ import { profileLinks, siteIdentity } from "../../data/site";
 </section>
 
 <style>
-    .contact-section {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.55fr);
-        gap: var(--space-7);
-        border-radius: var(--radius-large);
+    .contact {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: var(--space-6);
+        margin-block: var(--space-8) var(--space-7);
+        padding: clamp(1.75rem, 5vw, 3.5rem);
+        border: var(--card-border);
+        border-radius: var(--radius-medium);
         background: var(--color-panel);
+        box-shadow: 10px 10px 0 var(--color-highlight);
         color: var(--color-panel-text);
-        padding: clamp(var(--space-6), 7vw, var(--space-9));
+        scroll-margin-block-start: var(--space-5);
     }
 
-    .contact-kicker {
-        margin-block-end: var(--space-5);
+    .contact > div:first-child {
+        flex: 2 1 24rem;
+    }
+
+    .kicker {
         color: var(--color-panel-accent);
+        font-weight: var(--font-weight-bold);
     }
 
     h2 {
-        font-size: 1rem;
-        font-weight: var(--font-weight-bold);
-        line-height: var(--line-height-heading);
+        margin-block-start: var(--space-3);
+        font-size: clamp(2.5rem, 6vw, 4.5rem);
+        line-height: 0.95;
+        text-transform: uppercase;
     }
 
-    .contact-lead {
-        max-inline-size: 10ch;
-        margin-block-start: var(--space-5);
-        font-size: clamp(2.5rem, 6vw, 5rem);
-        font-weight: var(--font-weight-bold);
-        letter-spacing: var(--letter-spacing-display);
-        line-height: 0.98;
+    .lead {
+        margin-block-start: var(--space-4);
+        font-size: 1.25rem;
     }
 
-    .contact-actions {
+    .links {
         display: grid;
-        align-content: end;
-        gap: var(--space-6);
-        min-inline-size: 0;
+        flex: 1 1 20rem;
+        gap: var(--space-4);
     }
 
-    .contact-email {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        min-block-size: 2.75rem;
-        gap: var(--space-4);
-        border-block-end: 1px solid currentColor;
-        padding-block-end: var(--space-3);
-        font-size: clamp(1rem, 2vw, 1.35rem);
-        font-weight: var(--font-weight-semibold);
+    a {
         text-decoration: none;
     }
 
-    .contact-list {
+    a:focus-visible {
+        outline-color: var(--color-panel-accent);
+    }
+
+    .email {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-3);
+        min-block-size: 3.5rem;
+        padding: 0 var(--space-5);
+        border: var(--border-width) solid var(--color-panel-text);
+        border-radius: 12px;
+        background: var(--color-highlight);
+        color: var(--color-text);
+        font-weight: var(--font-weight-bold);
+        overflow-wrap: anywhere;
+    }
+
+    ul {
         display: flex;
         flex-wrap: wrap;
         gap: var(--space-2);
         list-style: none;
     }
 
-    .contact-list a {
+    ul a {
         display: inline-flex;
         align-items: center;
-        min-block-size: 2.75rem;
         gap: var(--space-2);
-        border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+        min-block-size: 2.75rem;
+        padding: 0 var(--space-4);
+        border: 2px solid var(--color-panel-text);
         border-radius: var(--radius-pill);
-        padding: var(--space-2) var(--space-4);
-        font-size: var(--font-size-small);
-        text-decoration: none;
+        font-weight: var(--font-weight-bold);
     }
 
-    .contact-list a:hover {
-        border-color: var(--color-accent);
-        background: var(--color-accent);
-    }
-
-    .contact-section :focus-visible {
-        outline-color: var(--color-panel-accent);
-    }
-
-    @media (max-width: 48rem) {
-        .contact-section {
-            grid-template-columns: minmax(0, 1fr);
-            gap: var(--space-8);
-            margin-inline: calc(var(--space-4) * -0.35);
-            border-radius: var(--radius-medium);
-        }
-
-        .contact-email {
-            overflow-wrap: anywhere;
-        }
+    ul a:hover {
+        background: var(--color-panel-text);
+        color: var(--color-panel);
     }
 </style>

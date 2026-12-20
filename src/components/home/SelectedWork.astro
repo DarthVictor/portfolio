@@ -1,51 +1,112 @@
 ---
-import { selectedWork } from "../../data/homepage";
-import { getVisibleWorkEntries } from "../../lib/work-content";
-import { getWorkHref } from "../../lib/work-entries";
-import WorkCard from "../work/WorkCard.astro";
+import { getStyleHomeData } from "../../lib/style-home";
 import HomeSection from "./HomeSection.astro";
 
-const visibleEntries = new Map(
-    (await getVisibleWorkEntries()).map((entry) => [entry.id, entry]),
-);
-
-const workItems = selectedWork.map((work) => ({
-    ...work,
-    links: [
-        ...work.caseStudySlugs.flatMap((slug) => {
-            const entry = visibleEntries.get(slug);
-
-            return entry
-                ? [{ href: getWorkHref(entry.id), label: entry.data.title }]
-                : [];
-        }),
-        ...(work.externalLinks ?? []),
-    ],
-}));
+const { work } = await getStyleHomeData();
+const fills = ["var(--color-blue)", "var(--color-green)", "var(--color-pink)"];
 ---
 
-<HomeSection
-    index="01"
-    headingId="selected-work-heading"
-    title="Selected work"
-    description="Product work spanning AI, platform performance, payments, and commerce."
->
-    <ol class="work-list">
+<HomeSection headingId="selected-work-heading" title="Selected work">
+    <ul class="cards">
         {
-            workItems.map((work, index) => (
-                <WorkCard
-                    {...work}
-                    number={String(index + 1).padStart(2, "0")}
-                />
+            work.map((item, index) => (
+                <li>
+                    <p class="tag" style={`background: ${fills[index % fills.length]}`}>
+                        {item.meta}
+                    </p>
+                    <h3 class="type-card-title">
+                        {item.href ? (
+                            <a href={item.href}>
+                                {item.title}
+                                {item.external && <span aria-hidden="true"> ↗</span>}
+                            </a>
+                        ) : (
+                            item.title
+                        )}
+                    </h3>
+                    <p class="summary">{item.summary}</p>
+                    <ul class="tech" aria-label="Technologies">
+                        {item.technologies.map((technology) => <li>{technology}</li>)}
+                    </ul>
+                </li>
             ))
         }
-    </ol>
+    </ul>
+    <a class="all-work" href="/work/">All work <span aria-hidden="true">→</span></a>
 </HomeSection>
 
 <style>
-    .work-list {
+    .cards {
         display: grid;
-        gap: var(--space-4);
+        grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+        gap: var(--space-5);
+        margin-block-start: var(--space-5);
         list-style: none;
+    }
+
+    .cards > li {
+        display: flex;
+        flex-direction: column;
+        padding: 1.75rem;
+        border: var(--card-border);
+        border-radius: var(--radius-medium);
+        background: var(--color-surface);
+        box-shadow: var(--shadow-card);
+    }
+
+    .tag {
+        align-self: flex-start;
+        padding: 0.25rem 0.75rem;
+        border: 2px solid var(--color-border);
+        border-radius: var(--radius-pill);
+        font-size: var(--font-size-small);
+        font-weight: var(--font-weight-bold);
+    }
+
+    h3 {
+        margin-block-start: var(--space-4);
+    }
+
+    h3 a {
+        text-decoration: none;
+    }
+
+    h3 a:hover {
+        text-decoration: underline;
+        text-decoration-thickness: 3px;
+    }
+
+    .summary {
+        margin-block-start: var(--space-3);
+    }
+
+    .tech {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+        margin-block-start: auto;
+        padding-block-start: var(--space-5);
+        list-style: none;
+        font-size: var(--font-size-micro);
+        font-weight: var(--font-weight-bold);
+    }
+
+    .tech li {
+        padding: 0.125rem 0.5rem;
+        border: 2px solid var(--color-border);
+        border-radius: var(--radius-pill);
+    }
+
+    .all-work {
+        display: inline-flex;
+        align-items: center;
+        min-block-size: 2.75rem;
+        margin-block-start: var(--space-6);
+        padding: 0 var(--space-4);
+        border: var(--card-border);
+        border-radius: var(--radius-pill);
+        background: var(--color-highlight);
+        font-weight: var(--font-weight-bold);
+        text-decoration: none;
     }
 </style>

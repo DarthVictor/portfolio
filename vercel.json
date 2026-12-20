@@ -83,10 +83,15 @@
                 {
                     "type": "query",
                     "key": "style",
-                    "value": "brutalist"
+                    "value": "classic"
                 }
             ],
-            "destination": "/styles/brutalist/",
+            "destination": "/styles/classic/",
+            "permanent": false
+        },
+        {
+            "source": "/styles/brutalist/",
+            "destination": "/",
             "permanent": false
         }
     ]

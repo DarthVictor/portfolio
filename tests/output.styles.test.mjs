@@ -12,7 +12,7 @@ import {
     readPageStyles,
 } from "./output-helpers.mjs";
 
-const styles = ["swiss", "editorial", "terminal", "blueprint", "brutalist"];
+const styles = ["swiss", "editorial", "terminal", "blueprint", "classic"];
 const stylePagePath = (slug) =>
     join(distDirectory, "styles", slug, "index.html");
 
@@ -75,23 +75,46 @@ test("homepage styles use only self-hosted fonts that exist", () => {
     }
 });
 
-test("the default homepage stays indexable and has no style variant markup", () => {
+test("the default homepage stays indexable and does not link to alternative styles", () => {
     const html = readOutput(indexPath);
 
     assert.doesNotMatch(html, /data-style=/);
     assert.doesNotMatch(html, /<meta name="robots"/);
+    assert.doesNotMatch(html, /href="\/styles\//);
+    assert.doesNotMatch(html, /\?style=/);
 });
 
-test("vercel.json redirects /?style=<slug> to each style page", () => {
+test("the Classic style keeps the original palette and dark mode", () => {
+    const html = readOutput(stylePagePath("classic"));
+    const css = readPageStyles(html);
+
+    assert.match(css, /prefers-color-scheme:\s*light/);
+    assert.match(css, /--color-background:\s*#0d1424/);
+    assert.match(css, /--color-background:\s*#f3f0e9/);
+    assert.match(css, /--color-accent:\s*#a34124/);
+    assert.match(
+        html,
+        /<h1[^>]*>Victor Follet, <span[^>]*>senior full-stack engineer<\/span>/,
+    );
+});
+
+test("vercel.json redirects /?style=<slug> to each style page and the old Brutalist page home", () => {
     const config = JSON.parse(readFileSync("vercel.json", "utf8"));
 
     assert.deepEqual(
         config.redirects,
-        styles.map((slug) => ({
-            source: "/",
-            has: [{ type: "query", key: "style", value: slug }],
-            destination: `/styles/${slug}/`,
-            permanent: false,
-        })),
+        styles
+            .map((slug) => ({
+                source: "/",
+                has: [{ type: "query", key: "style", value: slug }],
+                destination: `/styles/${slug}/`,
+                permanent: false,
+            }))
+            .concat({
+                source: "/styles/brutalist/",
+                destination: "/",
+                permanent: false,
+            }),
     );
+    assert.equal(existsSync(stylePagePath("brutalist")), false);
 });

@@ -1,0 +1,23 @@
+---
+// The original homepage design, kept frozen as the "Classic" style.
+import "../../../styles/classic.css";
+import About from "./About.astro";
+import Capabilities from "./Capabilities.astro";
+import Contact from "./Contact.astro";
+import Experience from "./Experience.astro";
+import HomeHero from "./HomeHero.astro";
+import SelectedWork from "./SelectedWork.astro";
+import SiteFooter from "./SiteFooter.astro";
+import SiteHeader from "./SiteHeader.astro";
+---
+
+<SiteHeader />
+<main class="site-container">
+    <HomeHero />
+    <SelectedWork />
+    <Experience />
+    <Capabilities />
+    <About />
+    <Contact />
+</main>
+<SiteFooter />

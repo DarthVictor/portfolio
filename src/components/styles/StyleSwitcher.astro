@@ -3,7 +3,7 @@ import { type StyleSlug, styleDirections } from "../../data/styles";
 
 interface Props {
     current: StyleSlug;
-    tone: "light" | "dark";
+    tone: "light" | "dark" | "auto";
 }
 
 const { current, tone } = Astro.props;
@@ -85,6 +85,16 @@ const { current, tone } = Astro.props;
 
     a[aria-current="page"] {
         font-weight: 600;
+    }
+
+    .auto {
+        border-color: var(--color-border);
+        color: var(--color-text);
+    }
+
+    .auto a[aria-current="page"] {
+        background: var(--color-text);
+        color: var(--color-background);
     }
 
     .light a[aria-current="page"] {
