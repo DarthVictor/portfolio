@@ -1,16 +1,47 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
   <title id="title">Victor Follet — Senior Full-Stack Engineer</title>
-  <desc id="description">Portfolio of Victor Follet, a senior full-stack engineer specializing in product systems.</desc>
-  <rect width="1200" height="630" fill="#0d1424"/>
-  <rect x="58" y="56" width="1084" height="518" rx="28" fill="#141d30" stroke="#2d3950" stroke-width="2"/>
-  <circle cx="102" cy="100" r="8" fill="#ff9a78"/>
-  <text x="124" y="107" fill="#aab3c4" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="20" font-weight="700" letter-spacing="2.8">REACT · TYPESCRIPT · PRODUCT SYSTEMS</text>
-  <text x="102" y="252" fill="#f2f4f8" font-family="Arial, Helvetica, sans-serif" font-size="78" font-weight="700" letter-spacing="-3">Victor Follet</text>
-  <text x="102" y="332" fill="#ff9a78" font-family="Arial, Helvetica, sans-serif" font-size="56" font-weight="600" letter-spacing="-2">Senior Full-Stack Engineer</text>
-  <line x1="102" y1="391" x2="1098" y2="391" stroke="#2d3950" stroke-width="2"/>
-  <text x="102" y="455" fill="#f2f4f8" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="600">Dependable product systems, from</text>
-  <text x="102" y="496" fill="#aab3c4" font-family="Arial, Helvetica, sans-serif" font-size="28">interface to infrastructure.</text>
-  <text x="102" y="542" fill="#aab3c4" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="20">darthvictor.xyz</text>
-  <rect x="984" y="477" width="114" height="50" rx="25" fill="#3b241d"/>
-  <text x="1011" y="509" fill="#ffb49a" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="18" font-weight="700">VF.</text>
+  <desc id="description">Portfolio of Victor Follet, a senior full-stack engineer building products on Node.js, TypeScript, React and AWS.</desc>
+  <!-- Source for social-preview.jpg. Fonts resolve when served from the site root (see public/fonts). -->
+  <style>
+    @font-face { font-family: "Archivo Black"; src: url("/fonts/archivo-black/archivo-black-normal-400.woff2") format("woff2"); }
+    @font-face { font-family: "Space Grotesk"; font-weight: 400 700; src: url("/fonts/space-grotesk/space-grotesk-normal-400-700.woff2") format("woff2"); }
+    .display { font-family: "Archivo Black", "Arial Black", sans-serif; }
+    .body { font-family: "Space Grotesk", Arial, sans-serif; }
+  </style>
+  <rect width="1200" height="630" fill="#f4f1ea"/>
+
+  <rect x="62" y="54" width="1092" height="532" rx="24" fill="#111111"/>
+  <rect x="48" y="40" width="1092" height="532" rx="24" fill="#ffd400" stroke="#111111" stroke-width="4"/>
+
+  <rect x="92" y="84" width="472" height="46" rx="23" fill="#111111"/>
+  <text x="116" y="114" class="body" fill="#ffffff" font-size="20" font-weight="700">Senior Full-Stack Engineer · Tel Aviv-Yafo</text>
+
+  <text x="88" y="262" class="display" fill="#111111" font-size="118" letter-spacing="-3">VICTOR</text>
+  <text x="88" y="376" class="display" fill="#111111" font-size="118" letter-spacing="-3">FOLLET</text>
+
+  <text x="92" y="446" class="body" fill="#111111" font-size="30" font-weight="500">Node.js · TypeScript · React · AWS</text>
+  <text x="92" y="484" class="body" fill="#111111" font-size="30" font-weight="500">17 years building integrations and payments.</text>
+
+  <rect x="92" y="510" width="206" height="40" rx="20" fill="#ffffff" stroke="#111111" stroke-width="3"/>
+  <text x="114" y="537" class="body" fill="#111111" font-size="19" font-weight="700">darthvictor.xyz</text>
+
+  <g>
+    <rect x="784" y="92" width="310" height="100" rx="16" fill="#111111"/>
+    <rect x="776" y="84" width="310" height="100" rx="16" fill="#a8e6ff" stroke="#111111" stroke-width="3"/>
+    <text x="800" y="136" class="display" fill="#111111" font-size="44">30+</text>
+    <text x="800" y="166" class="body" fill="#111111" font-size="18" font-weight="500">AI agent integrations</text>
+
+    <rect x="784" y="212" width="310" height="100" rx="16" fill="#111111"/>
+    <rect x="776" y="204" width="310" height="100" rx="16" fill="#b8f2b0" stroke="#111111" stroke-width="3"/>
+    <text x="800" y="256" class="display" fill="#111111" font-size="44">63M+</text>
+    <text x="800" y="286" class="body" fill="#111111" font-size="18" font-weight="500">VK Pay transactions a month</text>
+
+    <rect x="784" y="332" width="310" height="100" rx="16" fill="#111111"/>
+    <rect x="776" y="324" width="310" height="100" rx="16" fill="#ffb3d1" stroke="#111111" stroke-width="3"/>
+    <text x="800" y="376" class="display" fill="#111111" font-size="44">3s</text>
+    <text x="800" y="406" class="body" fill="#111111" font-size="18" font-weight="500">P95 search, down from 30s+</text>
+  </g>
+
+  <rect x="1010" y="474" width="76" height="76" rx="12" fill="#111111"/>
+  <text x="1048" y="524" class="display" fill="#ffd400" font-size="28" text-anchor="middle">VF</text>
 </svg>
