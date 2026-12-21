@@ -39,7 +39,7 @@ test("production homepage has the planned semantic structure", () => {
     const mainMatch = indexHtml.match(/<main[^>]*>([\s\S]*?)<\/main>/);
 
     assert.ok(mainMatch);
-    assert.equal((mainMatch[1].match(/<section\b/g) ?? []).length, 6);
+    assert.equal((mainMatch[1].match(/<section\b/g) ?? []).length, 5);
 
     const headings = [
         ...indexHtml.matchAll(/<h([1-6])[^>]*>([\s\S]*?)<\/h\1>/g),
@@ -56,12 +56,11 @@ test("production homepage has the planned semantic structure", () => {
         { level: 2, text: "Selected work" },
         { level: 2, text: "Experience" },
         { level: 2, text: "Capabilities" },
-        { level: 2, text: "How I work" },
         { level: 2, text: "Contact" },
     ]);
     assert.match(indexHtml, /href="\/work\/"/);
     assert.match(indexHtml, /href="\/#experience-heading"/);
-    assert.match(indexHtml, /href="\/#about-heading"/);
+    assert.doesNotMatch(indexHtml, /about-heading|How I work/);
     assert.match(indexHtml, /href="\/#contact-heading"/);
     assert.match(indexHtml, /Discuss an engineering role/);
     assert.match(indexHtml, /href="\/cv\.pdf"/);
@@ -174,7 +173,7 @@ test("production work archive contains published case studies and routes", () =>
     assert.doesNotMatch(workHtml, /Case studies are being prepared/);
     assert.match(workHtml, /href="\/work\/"[^>]*aria-current="page"/);
     assert.match(workHtml, /href="\/#experience-heading"/);
-    assert.match(workHtml, /href="\/#about-heading"/);
+    assert.doesNotMatch(workHtml, /about-heading/);
     assert.match(workHtml, /href="\/#contact-heading"/);
     assert.match(workHtml, /href="#top"/);
     assert.match(
