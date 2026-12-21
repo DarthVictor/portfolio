@@ -280,6 +280,27 @@ test("production work archive contains published case studies and routes", () =>
     );
 });
 
+test("homepage fact cards link to the experience they come from", () => {
+    const html = readOutput(indexPath);
+    const anchors = [
+        "experience-heading",
+        "fact-integrations",
+        "fact-vk-pay",
+        "fact-search",
+    ];
+
+    for (const anchor of anchors) {
+        assert.match(html, new RegExp(`<a href="#${anchor}"`), anchor);
+        assert.match(html, new RegExp(`id="${anchor}"`), anchor);
+    }
+
+    assert.match(
+        html,
+        /<li id="fact-vk-pay"[^>]*>Built the customizable VK Pay/,
+    );
+    assert.match(html, /<li id="fact-search"[^>]*>Moved full text search/);
+});
+
 test("production uses the light Neo-Brutalist palette on every page type", () => {
     for (const themePath of removedThemePaths) {
         assert.equal(existsSync(themePath), false);

@@ -37,9 +37,44 @@ export const styleDirections = [
 export type StyleSlug = (typeof styleDirections)[number]["slug"];
 
 /** Headline figures from CV.md shared by the alternative styles. */
-export const headlineFacts = [
-    { value: "17", label: "years in product development" },
-    { value: "30+", label: "AI agent integrations built at Tolstoy" },
-    { value: "63M+", label: "VK Pay transactions a month" },
-    { value: "3s", label: "P95 search, down from 30s+" },
-] as const;
+export interface HeadlineFact {
+    value: string;
+    label: string;
+    /** Id of the element the fact links to on the default homepage. */
+    anchor: string;
+    /** Text that appears in exactly one experience highlight; that highlight gets `anchor` as its id. */
+    evidence?: string;
+}
+
+export const headlineFacts: readonly HeadlineFact[] = [
+    {
+        value: "17",
+        label: "years in product development",
+        anchor: "experience-heading",
+    },
+    {
+        value: "30+",
+        label: "AI agent integrations built at Tolstoy",
+        anchor: "fact-integrations",
+        evidence: "30+ third party integrations",
+    },
+    {
+        value: "63M+",
+        label: "VK Pay transactions a month",
+        anchor: "fact-vk-pay",
+        evidence: "63M+ transactions a month",
+    },
+    {
+        value: "3s",
+        label: "P95 search, down from 30s+",
+        anchor: "fact-search",
+        evidence: "from over 30 seconds to 3 seconds",
+    },
+];
+
+/** The anchor id for an experience highlight that backs a headline fact, if any. */
+export function getHighlightAnchor(highlight: string): string | undefined {
+    return headlineFacts.find(
+        (fact) => fact.evidence && highlight.includes(fact.evidence),
+    )?.anchor;
+}

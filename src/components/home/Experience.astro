@@ -1,4 +1,5 @@
 ---
+import { getHighlightAnchor } from "../../data/styles";
 import { getStyleHomeData } from "../../lib/style-home";
 import HomeSection from "./HomeSection.astro";
 
@@ -17,7 +18,7 @@ const { experience } = await getStyleHomeData();
                     </div>
                     <ul class="highlights">
                         {item.highlights.map((highlight) => (
-                            <li>{highlight}</li>
+                            <li id={getHighlightAnchor(highlight)}>{highlight}</li>
                         ))}
                     </ul>
                 </li>
@@ -75,6 +76,25 @@ const { experience } = await getStyleHomeData();
     .highlights li {
         position: relative;
         padding-inline-start: 1.75rem;
+    }
+
+    .highlights li[id] {
+        scroll-margin-block: 30vh;
+    }
+
+    .highlights li:target {
+        margin-inline: calc(var(--space-2) * -1);
+        padding: var(--space-2) var(--space-2) var(--space-2)
+            calc(1.75rem + var(--space-2));
+        border-radius: 8px;
+        background: var(--color-highlight);
+        box-shadow: 0 0 0 2px var(--color-border);
+    }
+
+    .highlights li:target::before {
+        inset-block-start: calc(0.4em + var(--space-2));
+        inset-inline-start: var(--space-2);
+        background: var(--color-surface);
     }
 
     .highlights li::before {
