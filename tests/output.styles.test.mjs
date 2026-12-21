@@ -84,6 +84,20 @@ test("the default homepage stays indexable and does not link to alternative styl
     assert.doesNotMatch(html, /\?style=/);
 });
 
+test("Swiss fact links point at the experience they come from", () => {
+    const html = readOutput(stylePagePath("swiss"));
+
+    for (const anchor of [
+        "experience-heading",
+        "fact-integrations",
+        "fact-vk-pay",
+        "fact-search",
+    ]) {
+        assert.match(html, new RegExp(`<a href="#${anchor}"`), anchor);
+        assert.match(html, new RegExp(`id="${anchor}"`), anchor);
+    }
+});
+
 test("the Classic style keeps the original palette and dark mode", () => {
     const html = readOutput(stylePagePath("classic"));
     const css = readPageStyles(html);

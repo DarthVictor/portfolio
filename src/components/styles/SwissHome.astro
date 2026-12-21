@@ -1,6 +1,6 @@
 ---
 import { siteIdentity, profileLinks } from "../../data/site";
-import { headlineFacts } from "../../data/styles";
+import { getHighlightAnchor, headlineFacts } from "../../data/styles";
 import type { StyleHomeData } from "../../lib/style-home";
 
 interface Props {
@@ -51,16 +51,21 @@ const [firstName, ...lastNames] = siteIdentity.name.split(" ");
                 </div>
             </section>
 
-            <dl class="facts">
+            <ul class="facts">
                 {
                     headlineFacts.map((fact) => (
-                        <div>
-                            <dt>{fact.label}</dt>
-                            <dd>{fact.value}</dd>
-                        </div>
+                        <li>
+                            <a href={`#${fact.anchor}`}>
+                                <span class="value">{fact.value}</span>
+                                <span class="label">
+                                    {fact.label}{" "}
+                                    <span class="arrow" aria-hidden="true">↓</span>
+                                </span>
+                            </a>
+                        </li>
                     ))
                 }
-            </dl>
+            </ul>
 
             <section class="block" aria-labelledby="selected-work-heading">
                 <div class="block-heading">
@@ -109,7 +114,7 @@ const [firstName, ...lastNames] = siteIdentity.name.split(" ");
                                 </div>
                                 <ul class="highlights">
                                     {item.highlights.map((highlight) => (
-                                        <li>{highlight}</li>
+                                        <li id={getHighlightAnchor(highlight)}>{highlight}</li>
                                     ))}
                                 </ul>
                             </li>
@@ -273,37 +278,49 @@ const [firstName, ...lastNames] = siteIdentity.name.split(" ");
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
         margin: 0;
+        padding: 0;
+        list-style: none;
         border-block: 2px solid var(--ink);
     }
 
-    .facts div {
+    .facts a {
         display: flex;
-        flex-direction: column-reverse;
-        justify-content: flex-end;
+        flex-direction: column;
         gap: 0.5rem;
+        block-size: 100%;
         padding: 1.75rem 1.5rem 1.75rem 0;
+        text-decoration: none;
     }
 
-    .facts div + div {
+    .facts li + li a {
         padding-inline-start: 1.5rem;
         border-inline-start: 1px solid var(--line);
     }
 
-    .facts dd {
-        margin: 0;
+    .value {
         font-size: 4rem;
         font-weight: 800;
         line-height: 1;
         letter-spacing: -0.05em;
     }
 
-    .facts div:last-child dd {
+    .facts li:last-child .value,
+    .facts a:hover .value {
         color: var(--accent);
     }
 
-    .facts dt {
+    .label {
         font-size: 0.875rem;
         color: var(--muted);
+    }
+
+    .facts a:hover .label {
+        color: var(--ink);
+    }
+
+    .arrow {
+        color: var(--accent);
+        font-weight: 700;
     }
 
     .block {
@@ -405,6 +422,26 @@ const [firstName, ...lastNames] = siteIdentity.name.split(" ");
         padding-inline-start: 1.5rem;
     }
 
+    h2[id] {
+        scroll-margin-block-start: 1.5rem;
+    }
+
+    .highlights li[id] {
+        scroll-margin-block: 30vh;
+    }
+
+    .highlights li:target {
+        margin-inline-start: -0.75rem;
+        padding: 0.5rem 0.75rem 0.5rem 2.25rem;
+        border-inline-start: 3px solid var(--accent);
+        background: #e8eeff;
+    }
+
+    .highlights li:target::before {
+        inset-block-start: calc(0.72em + 0.5rem);
+        inset-inline-start: 0.75rem;
+    }
+
     .highlights li::before {
         content: "";
         position: absolute;
@@ -426,8 +463,8 @@ const [firstName, ...lastNames] = siteIdentity.name.split(" ");
             gap: 0.5rem;
         }
 
-        .facts div,
-        .facts div + div {
+        .facts a,
+        .facts li + li a {
             padding-inline: 0;
             border-inline-start: 0;
             border-block-start: 1px solid var(--line);
